@@ -1,0 +1,23 @@
+---
+description: Product context for 3D Print Tool. Read the PRDs and scale math before changing behavior.
+alwaysApply: true
+---
+
+# 3D Print Tool context
+
+Personal browser tools for 3D printing. v1 is resin only, on an Elegoo Saturn 4 Ultra 16K. The first tool converts one metric measurement between real size and an exact 1/N scale.
+
+Before changing product behavior, read:
+
+- `docs/prd/0001-product-vision.md`
+- `docs/prd/0002-scale-converter.md`
+- `docs/domain/scale-math.md`
+- the matching file in `docs/decisions/`
+
+Follow these:
+
+- Treat `docs/domain/scale-math.md` as the calculation spec. Example: 2 m at 1/64 is 31.25 mm. At 1% shrinkage the CAD size is `31.25 / 0.99` mm.
+- Stack is TypeScript, Vite, React, decimal.js, and Vitest ([DDR-0009](docs/decisions/0009-typescript-vite-react.md)). Scale math stays in a module with no React imports.
+- Add a new decision record when changing units, directions, shrinkage, axes, rounding, accounts, printer checks, or the stack.
+- Do not scaffold the app until a task asks to build the tool.
+- Keep plate fit, imperial units, parts lists, and filament tools out of the scale converter until a PRD adds them.
