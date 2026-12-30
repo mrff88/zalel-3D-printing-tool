@@ -33,12 +33,42 @@ body {
 }
 
 .brand {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   color: var(--accent);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.tool-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tool-tab {
+  min-height: 40px;
+  padding: 8px 16px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tool-tab:hover {
+  border-color: var(--ink);
+}
+
+.tool-tab.active {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
 }
 
 h1 {
@@ -241,10 +271,82 @@ select:focus {
   white-space: pre-wrap;
 }
 
+.section-block {
+  margin-bottom: 18px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 0.7fr 1.15fr 1.15fr;
+  gap: 12px;
+}
+
+.rates-drawer {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.rates-drawer summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.drawer-body {
+  margin-top: 14px;
+}
+
+.breakdown {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.breakdown-row dt {
+  color: var(--muted);
+}
+
+.breakdown-row dd {
+  margin: 0;
+  font-family: "Cascadia Mono", "Segoe UI Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown-total {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.breakdown-total dt {
+  color: var(--ink);
+}
+
 @media (max-width: 800px) {
   .layout,
   .measure,
-  .scale-field {
+  .scale-field,
+  .grid-2,
+  .grid-3 {
     grid-template-columns: 1fr;
   }
 
